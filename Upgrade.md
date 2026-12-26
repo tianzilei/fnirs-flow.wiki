@@ -36,9 +36,9 @@ Set `FNIRS_ALLOWED_PATH_ROOTS` as in step 3 of [[Installation]] and start the se
 
 | What changed? | Action |
 | --- | --- |
-| Counts, signal values, events, sample bounds or time units were ambiguous or lost precision | Reimport the originals. Check the [[timeline|Recording-Timeline]] and [[Hb metadata|Vendor-Processed-Hb]] before repeating affected steps. |
+| Counts, signal values, events, sample bounds or time units were ambiguous or lost precision | Reimport the originals. Check the [timeline](https://github.com/tianzilei/fnirs-flow/wiki/Recording-Timeline) and [Hb metadata](https://github.com/tianzilei/fnirs-flow/wiki/Vendor-Processed-Hb) before repeating affected steps. |
 | Condition order, named weights, input values, centering or model scaling changed the fit | Check the saved and compiled contrasts. Refit affected models and regenerate downstream statistics. |
-| Only participant weighting, the summary denominator or label adjacency changed | Rebuild the affected [[group summaries and reports|Reading-Results]] from verified estimates. |
+| Only participant weighting, the summary denominator or label adjacency changed | Rebuild the affected [group summaries and reports](https://github.com/tianzilei/fnirs-flow/wiki/Reading-Results) from verified estimates. |
 | Only the display rounded a value | Compare the saved and exported values. If both are correct, keep the fit. |
 
 Keep previous results available for comparison. See the [upgrade notes](https://github.com/tianzilei/fnirs-flow/blob/v1.3.4/CHANGELOG.md#upgrading-from-the-original-build) and [criteria for assessing earlier results](https://github.com/tianzilei/fnirs-flow/blob/v1.3.4/docs/specs/numerical_reproducibility.md#assess-earlier-results).
