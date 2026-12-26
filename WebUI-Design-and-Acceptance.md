@@ -15,7 +15,7 @@ Use this guide to review a WebUI change or record evidence for a release. For th
 
 ## Map the pages and actions
 
-Begin with the [routes](https://github.com/tianzilei/fnirs-flow/blob/v1.3.3/webui/src/App.tsx) and [application shell](https://github.com/tianzilei/fnirs-flow/blob/v1.3.3/webui/src/components/AppShell.tsx). The root `/` opens `/projects`. A project URL of the form `/projects/:id` opens its Flow. In the table, append each short route to `/projects/:id/`. Use two projects with clearly different names, recordings and results.
+Begin with the [routes](https://github.com/tianzilei/fnirs-flow/blob/v1.3.4/webui/src/App.tsx) and [application shell](https://github.com/tianzilei/fnirs-flow/blob/v1.3.4/webui/src/components/AppShell.tsx). The root `/` opens `/projects`. A project URL of the form `/projects/:id` opens its Flow. In the table, append each short route to `/projects/:id/`. Use two projects with clearly different names, recordings and results.
 
 | Page and route | What to open and check |
 | --- | --- |
@@ -38,7 +38,7 @@ Open [[AI Settings|AI-Settings-and-Suggestions]], [[AI Assist and AI Draft Revie
 
 ## Design against the visual baseline
 
-For each component, show its container, alignment, four margins, label, action target, states and reflow with long content. Identify the variant before measuring. The following values come from the [global styles](https://github.com/tianzilei/fnirs-flow/blob/v1.3.3/webui/src/styles/global.css), [package styles](https://github.com/tianzilei/fnirs-flow/blob/v1.3.3/webui/src/styles/packages.css) and [SelectMenu](https://github.com/tianzilei/fnirs-flow/blob/v1.3.3/webui/src/components/SelectMenu.tsx). Lengths are CSS pixels unless a relative unit is shown. Padding pairs give vertical then horizontal values.
+For each component, show its container, alignment, four margins, label, action target, states and reflow with long content. Identify the variant before measuring. The following values come from the [global styles](https://github.com/tianzilei/fnirs-flow/blob/v1.3.4/webui/src/styles/global.css), [package styles](https://github.com/tianzilei/fnirs-flow/blob/v1.3.4/webui/src/styles/packages.css) and [SelectMenu](https://github.com/tianzilei/fnirs-flow/blob/v1.3.4/webui/src/components/SelectMenu.tsx). Lengths are CSS pixels unless a relative unit is shown. Padding pairs give vertical then horizontal values.
 
 | Element | Baseline |
 | --- | --- |
@@ -123,7 +123,7 @@ First predict the target from the layout alone. Then verify it through keyboard 
 | REL-07 · Data | Match headers, tabs, legends, curves, axes, units, nodes and ports to their data. After scrolling, sorting, filtering or zooming, check first and last rows, actions and complete paths. |
 | REL-08 · Feedback | Match loading, success, partial success, failure, progress, cancel and retry to the correct project, recording or run. Delay a response, switch projects or batches and verify that the late response leaves current data and focus intact. |
 
-Use **Flow** and **Atom Library** for navigation. Call a reusable definition a **template** and a canvas instance a **node**. Disambiguate repeated names with source and template ID. Use **reference** or **references** for counts. Follow the [parameter UI contract](https://github.com/tianzilei/fnirs-flow/blob/v1.3.3/docs/specs/method_atom_parameter_ui_contract.md) for labels, origins, options and saved types. Preserve numeric values when the menu displays words.
+Use **Flow** and **Atom Library** for navigation. Call a reusable definition a **template** and a canvas instance a **node**. Disambiguate repeated names with source and template ID. Use **reference** or **references** for counts. Follow the [parameter UI contract](https://github.com/tianzilei/fnirs-flow/blob/v1.3.4/docs/specs/method_atom_parameter_ui_contract.md) for labels, origins, options and saved types. Preserve numeric values when the menu displays words.
 
 **Preview run plan** displays a plan. **Run recording preview** analyzes one recording. **Run full analysis** processes the confirmed set. Replacement, deletion and trust dialogs must name the project and target. Cancel or press Escape and inspect the request log.
 
@@ -149,7 +149,7 @@ Use the same packaged build and an isolated project store. Record the environmen
 
 ## UX-01 to UX-11 · From creation to export
 
-Use the IDs from the [Task GLM acceptance checklist](https://github.com/tianzilei/fnirs-flow/blob/v1.3.3/docs/specs/mvp_task_glm_acceptance_checklist.md). Start with an empty project store and [[public BIDS-NIRS data|Guided-Task-Analysis]] containing SNIRF recordings and matching `events.tsv` files. Keep the project, plan revision, confirmation, preview recording, formal batch and export snapshot together in the record.
+Use the IDs from the [Task GLM acceptance checklist](https://github.com/tianzilei/fnirs-flow/blob/v1.3.4/docs/specs/mvp_task_glm_acceptance_checklist.md). Start with an empty project store and [[public BIDS-NIRS data|Guided-Task-Analysis]] containing SNIRF recordings and matching `events.tsv` files. Keep the project, plan revision, confirmation, preview recording, formal batch and export snapshot together in the record.
 
 | Check | Action and pass condition |
 | --- | --- |
@@ -184,7 +184,7 @@ Compare the waiting state and progress announcement for **Run recording preview*
 
 For expert runs compare default OLS with explicitly selected MNE AR(1). Trace the channel diagnostics, estimate, standard error, t statistic, p value and residual degrees of freedom. With an exact fit, preserve the estimate and show undefined inference as missing. See [[Reading results|Reading-Results]].
 
-Run `python cli.py verify-package "$PACKAGE"` with `PACKAGE` set to the downloaded ZIP. Inspect the original compile inputs, result tables, available artifacts and failure lists. Import read-only, relink data, create an editable copy and rerun in a compatible environment. Compare scope and provenance following [[Reviewing a package|Reviewing-a-Package]], the [public API](https://github.com/tianzilei/fnirs-flow/blob/v1.3.3/docs/specs/fnirs_flow_public_api.md) and the [package specification](https://github.com/tianzilei/fnirs-flow/blob/v1.3.3/docs/specs/package_profile_spec.md).
+Run `python cli.py verify-package "$PACKAGE"` with `PACKAGE` set to the downloaded ZIP. Inspect the original compile inputs, result tables, available artifacts and failure lists. Import read-only, relink data, create an editable copy and rerun in a compatible environment. Compare scope and provenance following [[Reviewing a package|Reviewing-a-Package]], the [public API](https://github.com/tianzilei/fnirs-flow/blob/v1.3.4/docs/specs/fnirs_flow_public_api.md) and the [package specification](https://github.com/tianzilei/fnirs-flow/blob/v1.3.4/docs/specs/package_profile_spec.md).
 
 ## UX-11 · Observe people using the interface
 
@@ -238,20 +238,29 @@ check_id,source_id,target_id,steps,expected,observed,announcement,assistance,sta
 - Block acceptance immediately for wrong-project writes, bypassed approval, mismatched results or an incorrectly verified export. Prioritize accidental actions, hidden critical text, lost focus, inaccessible tasks and ambiguous ownership. Log spacing and alignment defects too.
 - Repeat the same conditions after a fix, then check neighboring objects and other pages using the component. Keep the evidence from both builds.
 
+## Check values through save and export
+
+- **Bulk parameters** · Try a valid text ID `0007` and a literal `false` in a text field. Reject repeated headers, parameters or decoded JSON keys, an invalid list element, blank numeric fields, unsafe integers and out-of-range numbers. A bad final row must leave all previous values intact. See [batch tests](https://github.com/tianzilei/fnirs-flow/blob/v1.3.4/webui/tests/parameterBulkIO.test.ts).
+- **Condition edits** · Insert a distractor, reorder conditions and remove the target of a legacy single-condition contrast. Compare the effective weights by name after saving, reopening and compiling. Use the [[worked example|Flow-Editor]] and [condition tests](https://github.com/tianzilei/fnirs-flow/blob/v1.3.4/webui/tests/flowFeatureModels.test.ts).
+- **Results** · Match the selected run, source and feature before comparing the displayed value, saved artifact and export. Preserve missing values, p-value text, identifiers and text such as `1e-999` and `9007199254740993`. Display rounding must leave stored values intact. See [format tests](https://github.com/tianzilei/fnirs-flow/blob/v1.3.4/webui/tests/resultFormat.test.ts).
+
+Exercise [Flow validation](https://github.com/tianzilei/fnirs-flow/blob/v1.3.4/webui/e2e/flow-validation-real.spec.ts), [Atom import](https://github.com/tianzilei/fnirs-flow/blob/v1.3.4/webui/e2e/atom-import-real.spec.ts) and [result display](https://github.com/tianzilei/fnirs-flow/blob/v1.3.4/webui/e2e/workflows.spec.ts) in Chromium, Firefox and WebKit with an isolated API. Compare rebuilt and packaged assets. Record each browser separately from the [[Python coverage review|Numerical-Reproducibility]].
+
 ## Run the regression suites
 
-Follow [[development setup|Project-Development-Guidelines]], activate the [[backend environment|Developer-Guide]] and run the commands from an isolated checkout with API, MNE and browser dependencies installed. Building replaces the packaged assets. Keep reports from each run separately and review skipped tests.
+Follow [[development setup|Project-Development-Guidelines]], activate the [[backend environment|Developer-Guide]] and run the commands from an isolated checkout with API, MNE and browser dependencies installed. Building replaces the packaged assets. Keep reports from each run separately. Replace the dataset path before the full suite. A missing fixture or skipped scenario leaves acceptance pending. Leave `4173` free for Vite. Set `FNIRS_PLAYWRIGHT_BACKEND_PORT` to an unused local port if `8000` is already in use. The runner uses the checkout’s `.venv` by default when present. To select another Python environment, set `PLAYWRIGHT_PYTHON` to its interpreter path.
 
 ```bash
 npm --prefix webui run test:unit
 npm --prefix webui run build
 npm --prefix webui run test:e2e -- control-acceptance.spec.ts
-npm --prefix webui run test:e2e -- --project=chromium --project=firefox --project=webkit
+FNIRS_AI_PROVIDER_E2E=1 FNIRS_GUIDED_TEST_DATA=/absolute/path/to/extracted/dataset \
+  npm --prefix webui run test:e2e -- --project=chromium --project=firefox --project=webkit --workers=2
 ```
 
-The [control suite](https://github.com/tianzilei/fnirs-flow/blob/v1.3.3/webui/e2e/control-acceptance.spec.ts) covers node targeting, labels, bounds, spacing, keyboard use and error contrast. The [responsive tests](https://github.com/tianzilei/fnirs-flow/blob/v1.3.3/webui/e2e/responsive.spec.ts) cover drawers, long paths and menus. Inspect [workflow tests](https://github.com/tianzilei/fnirs-flow/blob/v1.3.3/webui/e2e/workflows.spec.ts) for headers, scrolling and export, and [timeline tests](https://github.com/tianzilei/fnirs-flow/blob/v1.3.3/webui/e2e/guided-timeline.spec.ts) for recording inspection.
+The [control suite](https://github.com/tianzilei/fnirs-flow/blob/v1.3.4/webui/e2e/control-acceptance.spec.ts) covers node targeting, labels, bounds, spacing, keyboard use and error contrast. The [responsive tests](https://github.com/tianzilei/fnirs-flow/blob/v1.3.4/webui/e2e/responsive.spec.ts) cover drawers, long paths and menus. Inspect [workflow tests](https://github.com/tianzilei/fnirs-flow/blob/v1.3.4/webui/e2e/workflows.spec.ts) for headers, scrolling and export, and [timeline tests](https://github.com/tianzilei/fnirs-flow/blob/v1.3.4/webui/e2e/guided-timeline.spec.ts) for recording inspection.
 
-The [AI scenario](https://github.com/tianzilei/fnirs-flow/blob/v1.3.3/webui/e2e/ai-assistance-real.spec.ts) uses a local provider fixture. For the [guided analysis](https://github.com/tianzilei/fnirs-flow/blob/v1.3.3/webui/e2e/guided-task-real.spec.ts) and [keyboard and recovery](https://github.com/tianzilei/fnirs-flow/blob/v1.3.3/webui/e2e/guided-ux11-real.spec.ts) suites, replace the example path with the extracted public dataset directory.
+The [AI scenario](https://github.com/tianzilei/fnirs-flow/blob/v1.3.4/webui/e2e/ai-assistance-real.spec.ts) uses a local provider fixture. For the [guided analysis](https://github.com/tianzilei/fnirs-flow/blob/v1.3.4/webui/e2e/guided-task-real.spec.ts) and [keyboard and recovery](https://github.com/tianzilei/fnirs-flow/blob/v1.3.4/webui/e2e/guided-ux11-real.spec.ts) suites, replace the example path with the extracted public dataset directory.
 
 ```bash
 FNIRS_AI_PROVIDER_E2E=1 npm --prefix webui run test:e2e -- ai-assistance-real.spec.ts

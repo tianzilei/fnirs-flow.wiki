@@ -32,6 +32,8 @@ Select a locally managed preset and choose **Edit JSON**. Keep the original temp
 2. Select **Confirm import**. For a batch, select the intended imported template in **Atom Library**.
 3. Choose **Find in Flow**, drag the template to the canvas, connect it and **Save**. Check the node's settings before compiling.
 
+If another client created the same presets, [[reload and compare the complete batch|Import-and-History]] before retrying. Check that each saved template has the ID and settings you intended.
+
 ## Test a Python Atom
 
 Use a trusted source file and a project with non-sensitive test data. **Test Atom** runs code on the server. Review the code and input choice before starting it.
@@ -41,4 +43,4 @@ Use a trusted source file and a project with non-sensitive test data. **Test Ato
 3. Choose **Test Atom**. Read the log and inspect the output type and sample count. Test again after an edit. **Register Atom** saves the local implementation. Use **Edit Code → Save changes** for a revision.
 4. Choose **Find in Flow**, add the Atom, connect its ports and compile. In **Runs**, review any quarantine notice for that Atom and project. Use **Review trust** and **Confirm trust** only after reviewing its source and intended behavior.
 
-A passing test covers the chosen input. Inspect the actual execution and its saved outputs under [[Runs|Checks-and-Runs]]. The [research Atom reference](https://github.com/tianzilei/fnirs-flow/blob/v1.3.3/docs/specs/research_atoms.md) explains the methods available for more specialized workflows.
+A passing test covers the chosen input. Inspect the actual execution and its saved outputs under [[Runs|Checks-and-Runs]]. The [research Atom reference](https://github.com/tianzilei/fnirs-flow/blob/v1.3.4/docs/specs/research_atoms.md) explains the methods available for more specialized workflows.

@@ -17,6 +17,8 @@ If you already have a project, go to **Projects**, select it and check its detai
 
 ## Find recordings
 
+For MATLAB `.nirs`, NIRx and Aurora, check the companion files and event source before guided preflight. The [[native recording guide|Native-Recordings]] also covers the separate `local-study` file command and Kernel Flow Moments in expert Flows. Keep converted copies outside the original tree to avoid double counting.
+
 With the project open, go to **Data → Dataset** and choose the dataset card that matches the files. For this example select **BIDS-NIRS Finger Tapping**. Leave **Dataset folder** blank when the project folder already contains the subject directories. Otherwise use **Browse project folders** or enter a path relative to that folder.
 
 Choose **Find recordings** and inspect the discovery summary. Check the dataset ID, **Files**, **Runs** and metadata tables. The complete tapping example should have five runs. If you see only files, check the directory level and recording names. Use [[Raw Recordings|Raw-Channels]] to inspect one file before choosing processing settings.

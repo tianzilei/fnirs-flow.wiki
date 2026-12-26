@@ -57,7 +57,7 @@ python cli.py task export_formal --project-id "$PROJECT_ID" \
 python -m json.tool "$RECEIPTS/export.json"
 ```
 
-Check `verified` is true, the IDs match and the package lists the reviewed files. The next command assumes this machine can read both the local receipt and the ZIP at the reported path. For a remote service, verify the ZIP on the server or set `PACKAGE` to the transferred local copy.
+Check that `verified` is true. Compare `project_id`, `run_id`, `snapshot_id` and the full `contents` list against `review.json`. Use the identifiers from your own receipts, even when the file count matches a screenshot. The next command assumes this machine can read both the local receipt and the ZIP at the reported path. For a remote service, verify the ZIP on the server or set `PACKAGE` to the transferred local copy.
 
 ```bash
 PACKAGE="$(python -c 'import json,sys; print(json.load(open(sys.argv[1]))["package_path"])' "$RECEIPTS/export.json")"
@@ -105,4 +105,4 @@ python cli.py task read_export --project-id "$PROJECT_ID" \
   --run-id "$RUN_ID" --output "$RECEIPTS/recovered-export.json"
 ```
 
-See the [harness recovery instructions](https://github.com/tianzilei/fnirs-flow/blob/v1.3.3/docs/specs/fnirs_flow_harness.md#resume-after-interruption) for revision conflicts and changed approvals.
+See the [harness recovery instructions](https://github.com/tianzilei/fnirs-flow/blob/v1.3.4/docs/specs/fnirs_flow_harness.md#resume-after-interruption) for revision conflicts and changed approvals.

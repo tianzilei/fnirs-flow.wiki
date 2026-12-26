@@ -22,6 +22,12 @@ The original recordings are needed for a rerun. In **Import → Relink data**, e
 
 Inspect **Quarantined Atoms**. For an Atom you understand and trust, choose **Review trust…**, check the ID and destination, then choose **Confirm trust**. Leave unresolved Atoms quarantined. Keep execution on hold while any required Atom remains blocked. Review the plan, dependencies and inputs before [[running an editable copy|Checks-and-Runs]]. To verify the files and rerun from a terminal, see [[Reviewing a package|Reviewing-a-Package]].
 
+## Resolve a competing import
+
+An [[Atom Library|Atom-Library]] preset batch has its own create operation. If two clients create the same batch, one can succeed while the other receives HTTP 409. Reload the library and compare the saved identifiers, settings and item count with the whole intended batch. Keep a complete match. If the contents differ, resolve the differences before submitting a distinct batch. Repeating a project ZIP import cannot resolve a preset conflict.
+
+For a concurrent Flow save, preserve the local draft, reload the server copy and merge before saving with the current [[ETag|Developer-Guide]].
+
 ## Compare two saved designs
 
 Select the project in **Projects**. Open **Project History** and choose **Refresh**. Expand **Design History**. These branches belong to the fnirs-flow project.

@@ -26,6 +26,8 @@ For the public example, make these selections in **Prepare plan**.
 
 ![Prepare plan with Tapping/Left, Control and Apply short-channel regression selected.](https://raw.githubusercontent.com/wiki/tianzilei/fnirs-flow/images/prepare-plan.png)
 
+In the example, `Tapping/Right` remains in the model with zero weight. The [[file CLI demo|Command-Line-Workflow]] assigns each hand a weight of 0.5. Choose the comparison that matches your question.
+
 For your own study, check channel geometry and your analysis plan. If you choose **Omit short-channel regression**, enter a specific **Reason for omission**. To enable saving, select two different conditions and complete the short-channel choice.
 
 1. Select **Save and check task**. Expand **Review recordings and effective parameters**.
@@ -47,4 +49,4 @@ In **Guide**, select **Run full analysis** once. Save the formal run ID. Reconci
 
 When the batch finishes, [[review its results and create the ZIP|Results-and-Export]]. The **Export full analysis package** button opens the file review for that batch.
 
-See the [task checklist](https://github.com/tianzilei/fnirs-flow/blob/v1.3.3/docs/specs/mvp_task_glm_acceptance_checklist.md) for the checks behind this walkthrough.
+See the [task checklist](https://github.com/tianzilei/fnirs-flow/blob/v1.3.4/docs/specs/mvp_task_glm_acceptance_checklist.md) for the checks behind this walkthrough.

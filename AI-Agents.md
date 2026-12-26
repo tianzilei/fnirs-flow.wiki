@@ -14,9 +14,11 @@ Replace `REVIEWER_NAME`, `PROJECT_ID` and `RUN_ID` as needed. Keep credentials i
 Use this assignment with an assistant that can run commands locally. Set `DATA_ROOT` in its local environment to the extracted dataset folder. If a server is already running, check that it allows this directory. The linked chapters provide the commands for [[installation|Harness-Setup]], [[data setup|Harness-Data]], [[analysis|Harness-Analysis]] and [[export|Harness-Export]].
 
 ```prompt
-Follow docs/specs/fnirs_flow_harness.md in fnirs-flow v1.3.3. Set up a
-dedicated Python environment with the API and MNE packages. Connect to
-the local service. Use the approved tapping dataset in DATA_ROOT.
+Follow docs/specs/fnirs_flow_harness.md in fnirs-flow v1.3.4. Set up a
+dedicated Python environment with the API and MNE packages. Verify the
+reissued build and report the full Git commit or the SHA-256 of the wheel
+used for installation. Report the interpreter. Connect to the local
+service. Use the approved tapping dataset in DATA_ROOT.
 If the host can create projects, create one example project. Otherwise
 stop before creation and report what is needed to attach a project.
 
@@ -36,7 +38,7 @@ If the first prompt already produced a formal run, go to step 4.
 
 Start the local server and create a [[guided task project|Guided-Task-Analysis]]. Choose **Find recordings**. Copy the project ID from the browser path `/projects/PROJECT_ID/task`. The assistant needs access to the same local server, the source checkout and its Python environment.
 
-Point the assistant to [docs/specs/fnirs_flow_harness.md](https://github.com/tianzilei/fnirs-flow/blob/v1.3.3/docs/specs/fnirs_flow_harness.md) in the checkout. Supply the server address, project ID, intended comparison and any limits on what it may do. Keep credentials in the tool environment. If the server requires `FNIRS_API_KEY`, configure it there. Leave the value out of chat and project files.
+Share the [[build verification steps|Upgrade]]. Point the assistant to [docs/specs/fnirs_flow_harness.md](https://github.com/tianzilei/fnirs-flow/blob/v1.3.4/docs/specs/fnirs_flow_harness.md) in the checkout. Supply the server address, project ID, intended comparison and any limits on what it may do. Keep credentials in the tool environment. If the server requires `FNIRS_API_KEY`, configure it there. Leave the value out of chat and project files.
 
 ## 2. Inspect the data first
 
@@ -111,4 +113,4 @@ Personally check the selected run, settings, included and excluded recordings, r
 
 ## Working from a Flow file
 
-If your assistant only needs to write a candidate JSON file, give it the [Flow generation guide](https://github.com/tianzilei/fnirs-flow/blob/v1.3.3/ai_flow_generation_guide.md), the scenario, data format and planned comparisons. Ask it to use the running `GET /api/atom-templates` catalog and list unresolved decisions. Validate the candidate with `python cli.py validate candidate.json`. Review the settings before continuing with the [[command-line workflow|Command-Line-Workflow]].
+If your assistant only needs to write a candidate JSON file, give it the [Flow generation guide](https://github.com/tianzilei/fnirs-flow/blob/v1.3.4/ai_flow_generation_guide.md), the scenario, data format and planned comparisons. Ask it to use the running `GET /api/atom-templates` catalog and list unresolved decisions. Validate the candidate with `python cli.py validate candidate.json`. Review the settings before continuing with the [[command-line workflow|Command-Line-Workflow]].

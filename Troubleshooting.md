@@ -4,6 +4,8 @@ If an operation timed out, look up the original request before retrying it. A lo
 
 ## Installation and startup
 
+**System says 1.3.4 but the behavior differs.** Check the [[reissued commit or wheel digest|Upgrade]]. An existing tag, cached download or installed package can predate the reissue. Use a fresh directory, verify the files and restart the server from the intended environment. Reload the browser with its cache bypassed and check the service address.
+
 **Validation passed, but the task backend is missing.** Validation can run with only the core dependencies. In the same terminal you use for execution, check which interpreter is active.
 
 ```bash
@@ -46,7 +48,7 @@ If `mne_nirs` is unavailable, activate the intended environment and install `pyt
 | Export | Use `read_export` with the formal batch ID. Check whether a verified package already exists. |
 | `FileExistsError` or `Output file already exists` | Preserve the original request and receipts. Use a fresh filename for a new read. Check the original attempt before generating a new key. |
 
-See [[setup and binding|Harness-Data]] and [[recovery commands|Harness-Export]]. In the WebUI, reopen the same project and inspect the active attempt. See the [interruption guide](https://github.com/tianzilei/fnirs-flow/blob/v1.3.3/docs/specs/fnirs_flow_harness.md#resume-after-interruption) for changed approvals.
+See [[setup and binding|Harness-Data]] and [[recovery commands|Harness-Export]]. In the WebUI, reopen the same project and inspect the active attempt. See the [interruption guide](https://github.com/tianzilei/fnirs-flow/blob/v1.3.4/docs/specs/fnirs_flow_harness.md#resume-after-interruption) for changed approvals.
 
 ## Execution and recovery
 
@@ -62,6 +64,10 @@ See [[setup and binding|Harness-Data]] and [[recovery commands|Harness-Export]].
 
 **Relinking reports missing files.** Compare `RELINK_INSTRUCTIONS.json` and the relative paths in `data_manifest.json` with the local directory. Point `--data-root` at the directory above those paths. Continue with [[Reviewing a package|Reviewing-a-Package]] after the missing count reaches zero.
 
+## Browser regression checks
+
+The Playwright runner launches its own API. Keep port `4173` free and choose an unused backend port with `export FNIRS_PLAYWRIGHT_BACKEND_PORT=18135` if `8000` is already occupied. Leave unrelated services running. If Node reports a conflict between `NO_COLOR` and `FORCE_COLOR`, remove the conflicting color settings in the test shell before rerunning. See [[WebUI acceptance|WebUI-Design-and-Acceptance]] for fixture paths and the browser commands.
+
 ## Before reporting an issue
 
-If you need to [report an issue](https://github.com/tianzilei/fnirs-flow/issues), include the release, operating system, Python version, failing step and a minimal example. Remove participant identifiers, local paths, credentials and private data from logs and screenshots.
+If you need to [report an issue](https://github.com/tianzilei/fnirs-flow/issues), include the release, source commit or verified wheel SHA-256, operating system, Python version, failing step and a minimal example. Remove participant identifiers, local paths, credentials and private data from logs and screenshots.

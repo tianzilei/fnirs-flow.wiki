@@ -33,7 +33,19 @@ A zero weight keeps a condition out of the comparison while allowing it in the f
 2. Match the individual `channel_idx` to `channel` and check both `chromophore` and `contrast` in `derivatives/group/channel_group_summary.csv`. Read `n_subjects` alongside `mean_beta` and `std_beta`. The group summary averages repeated observations within each participant first.
 3. If the count is unexpected, inspect `participant_join_audit.csv` and `participant_exclusion_manifest.csv` in the group directory. Verify the participant mapping before interpreting the group value.
 
-In the complete example, the group row for channel `0` and `hbo` has `n_subjects = 5`. Its mean combines participants, so it can differ from the first recording’s estimate. The beta column is an effect estimate. If an expert Flow uses the optional AR(1) noise model, check the reported standard errors, residual degrees of freedom and channel diagnostics as well. Missing inference on an exactly fitted channel is not a zero p value. See the [MNE model contract](https://github.com/tianzilei/fnirs-flow/blob/v1.3.3/docs/specs/fnirs_flow_public_api.md#mne-task-glm-noise-model).
+In the complete example, the group row for channel `0` and `hbo` has `n_subjects = 5`. Its mean combines participants, so it can differ from the first recording’s estimate. The beta column is an effect estimate. If an expert Flow uses the optional AR(1) noise model, check the reported standard errors, residual degrees of freedom and channel diagnostics as well. Missing inference on an exactly fitted channel is not a zero p value. See the [MNE model contract](https://github.com/tianzilei/fnirs-flow/blob/v1.3.4/docs/specs/fnirs_flow_public_api.md#mne-task-glm-noise-model).
+
+## Check participant weights and uncertainty
+
+For a participant-level summary, separate source Atom, channel or ROI, chromophore and contrast. Average eligible repeats within each participant and feature, then average the participant estimates. Keep visit or condition keys needed by a repeated-measures model.
+
+For example, two runs of 2 and 4 for one person give 3. Another person with a single run of 7 contributes 7. The group has `n_subjects = 2`, mean 5 and sample standard deviation √8. The sample variance uses `n_subjects − 1` in the denominator. Reversing the run order should preserve these results. Compare the [[saved summary and model rows|Results-and-Export]] for the same feature.
+
+With an exact MNE ordinary least squares fit, the coefficient estimate can remain valid while its t statistic is undefined. The Python result returns `NaN` for that statistic. Inspect `data_quality.not_estimable_channel_indices` and retain the missing inference. Substituting zero changes its meaning.
+
+**Clusters based on labels** describe consecutive ordinals with matching surrounding text. `CH1 HbO` and `CH2 HbO` can be neighbors. Keep `CH3 HbR`, `S1_D1` and `S2_D9` separate. Spatial inference needs an explicit spatial model.
+
+If an earlier build changed event bounds, fitted inputs, weights or summaries, [[decide what to rerun|Upgrade]] before comparing releases. The [participant and cluster checks](https://github.com/tianzilei/fnirs-flow/blob/v1.3.4/docs/specs/numerical_reproducibility.md#participant-summaries-and-clusters) give numerical examples.
 
 ## Which methods text belongs to the result?
 

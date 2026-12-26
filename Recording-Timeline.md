@@ -17,6 +17,10 @@ The red and blue lines show one automatically chosen pair of oxygenated and deox
 
 For row 8 the original onset is **212.864 s** and the duration is **5 s**. The model uses samples `[1663, 1702)`. Sample 1663 is included and 1702 is the first sample after the interval. At 7.8125 Hz those 39 samples span 4.992 s. This explains why the displayed end is 217.856 s.
 
+For your own data, check the event file first. An applicable explicit events table takes precedence over embedded task markers. Keep [[Hb-derived candidates|Native-Recordings]] separate from measured events.
+
+**At the recording boundary** · An impulse before the first sample stays outside the recording. A block ending at or before zero contributes no samples. For a block crossing zero, the design and preview start at zero and round only the observed duration, with at least one sample. The audit retains the original onset. A zero-duration event is an impulse with zero duration samples. Even a very short positive duration can occupy one sample. See the [event boundary rules](https://github.com/tianzilei/fnirs-flow/blob/v1.3.4/docs/specs/fnirs_flow_public_api.md#event-sample-boundaries).
+
 | Track | What to inspect |
 | --- | --- |
 | Modeled events | Match the condition and source row to the original onset, duration and sample bounds. A modeled condition can have zero weight in this contrast. |

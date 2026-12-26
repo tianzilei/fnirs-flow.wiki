@@ -57,6 +57,8 @@ Under **Required confirmations**, use **Next unchecked** to move to each outstan
 - **To revise the proposal**, choose **Edit draft inputs** under **Validate**, or **Discard** and **Confirm discard** to leave the current Flow unchanged.
 - **To accept it**, resolve any unsaved edits, check each required item you agree with, enter the **Reviewer** and select **Apply reviewed draft → Confirm apply**. Applying replaces the editable Flow. Execution is a separate step.
 
+After saving, reopen the Flow. If you changed the condition list, [[verify both contrasts by name|Flow-Editor]] before compiling. Compare their effective weights with the two comparisons you reviewed.
+
 ### Run the applied Flow
 
 1. Wait for **AI draft applied**. Close the panel, then choose **Validate Flow** and **Compile Flow**.

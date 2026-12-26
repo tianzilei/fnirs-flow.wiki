@@ -1,4 +1,6 @@
-Use **fnirs-flow v1.3.3** to analyze functional near-infrared spectroscopy (fNIRS) recordings on your computer. Both tutorials use the [public finger-tapping recordings](https://doi.org/10.5281/zenodo.5529797) to estimate **left-hand tapping minus control**.
+Use **fnirs-flow v1.3.4** to analyze functional near-infrared spectroscopy (fNIRS) recordings on your computer. Both tutorials use the [public finger-tapping recordings](https://doi.org/10.5281/zenodo.5529797) to estimate **left-hand tapping minus control**.
+
+**Already using 1.3.4?** The release was reissued on 26 December 2026. [[Check your build and decide what to rerun|Upgrade]] before reusing an installation or comparing previous results.
 
 ## Choose your route
 
@@ -41,10 +43,11 @@ An external assistant runs commands through a local tool called a **harness**. Y
 - **I have a run ID** · [[Open its results|Results-and-Export]] or [[review the batch from a terminal|Harness-Export]].
 - **I need to inspect the data** · [[Match participants|Projects-and-Data]], [[view raw channels|Raw-Channels]], [[inspect a MethodAtom|Atom-Library]] or [[resolve validation issues|Checks-and-Runs]].
 - **I have a ZIP** · [[Inspect a read-only copy|Import-and-History]] or [[verify and rerun a ZIP|Reviewing-a-Package]].
-- **Other data and versions** · [[Vendor-processed Hb|Vendor-Processed-Hb]], [[Troubleshooting]] and [release history](https://github.com/tianzilei/fnirs-flow/releases).
+- **Other data and versions** · [[Native recordings and Hb timing|Native-Recordings]], [[Vendor-processed Hb|Vendor-Processed-Hb]], [[Troubleshooting]] and [release history](https://github.com/tianzilei/fnirs-flow/releases).
 
 ## Develop and test fnirs-flow
 
 - [[Project development guidelines|Project-Development-Guidelines]] · Choose the right module, preserve existing projects, rebuild generated files and prepare a change for review.
 - [[WebUI design and acceptance|WebUI-Design-and-Acceptance]] · Check layouts, keyboard access, AI actions and task completion. Copy the evidence templates for your review.
 - [[Developer guide|Developer-Guide]] · Work with the CLI, project API, revision conflicts and backend environments.
+- [[Numerical reproducibility|Numerical-Reproducibility]] · Trace a result to its inputs and verify independent statement and branch coverage.

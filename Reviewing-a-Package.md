@@ -61,10 +61,10 @@ Check for `Missing: 0`. Resolve any missing inputs before proceeding. If a packa
 python cli.py rerun outputs/imported --outdir outputs/rerun
 ```
 
-Compare the new run counts, channel tables and group summaries with the imported results. Keep the original and rerun in separate folders. If you need to change the Flow, fork the read-only import into an editable WebUI project.
+Record the [[build identity|Upgrade]] and both attempt IDs. Compare the new run counts, condition weights, channel tables and [[participant-level summaries|Reading-Results]] with the imported results. Keep the original and rerun in separate folders. If you need to change the Flow, fork the read-only import into an editable WebUI project.
 
 ## Before sharing
 
 An editable `.fnirsflow` project can retain the full participant table and its revisions. Keep it with the study data. The ZIP excludes raw recordings and the original participant table, but derived tables, filenames and identifiers still need review. Review the selected run and its contents personally before sharing, including when an assistant prepared the analysis.
 
-See the [package specification](https://github.com/tianzilei/fnirs-flow/blob/v1.3.3/docs/specs/package_profile_spec.md) for size limits, archived runs and older formats.
+See the [package specification](https://github.com/tianzilei/fnirs-flow/blob/v1.3.4/docs/specs/package_profile_spec.md) for size limits, archived runs and older formats.

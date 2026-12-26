@@ -4,12 +4,15 @@ Start here to run fnirs-flow in a browser. You need Git, Python and a desktop wi
 
 ## 1. Get the release
 
-Use Python 3.10 or newer. The commands below use Python 3.12. If you already have the [v1.3.3 source](https://github.com/tianzilei/fnirs-flow/tree/v1.3.3), open a terminal in the directory that contains `cli.py` and skip the clone.
+The project requires Python 3.10 or newer. Use Python 3.12 for the commands below. These tutorials use the [v1.3.4 source](https://github.com/tianzilei/fnirs-flow/tree/v1.3.4) for `cli.py` and example configurations. For the packaged WebUI alone, see [[wheel installation|Upgrade]]. Start in a fresh parent directory. To reuse a checkout, run only the last command from its root and verify the result.
 
 ```bash
-git clone --branch v1.3.3 --depth 1 https://github.com/tianzilei/fnirs-flow.git
+git clone --branch v1.3.4 --depth 1 https://github.com/tianzilei/fnirs-flow.git
 cd fnirs-flow
+git rev-parse HEAD
 ```
+
+Check for `dda2462f7949cfad515c20275dadf738cacf1032`. Both December builds report version 1.3.4. If the commit differs, [[check the reissue|Upgrade]] before installing.
 
 On macOS or Linux, create and activate a virtual environment.
 
@@ -33,6 +36,7 @@ Install the API server and MNE-NIRS in the active environment. The release inclu
 
 ```bash
 python -m pip install -e ".[api,mne]"
+python -m pip check
 python cli.py backends
 ```
 
@@ -62,7 +66,7 @@ Leave the terminal running. Open the address printed by the server, normally [ht
 
 | Check | Expected result |
 | --- | --- |
-| **Backend API** | **Connected** and version 1.3.3 |
+| **Backend API** | **Connected** and version 1.3.4 |
 | **Execution backends → MNE-NIRS** | **Available** |
 
 If either check fails, inspect **Health response**, verify the active Python environment and restart after installing any missing packages. To stop the service, press Ctrl+C in its terminal.
@@ -105,4 +109,4 @@ Look for `Package Verification: PASS`. To see what the recipient gets, use this 
 | Work with converted haemoglobin data | Use `python -m pip install -e ".[processed-hb,scientific,mne]"` and follow [Vendor-processed Hb](https://github.com/tianzilei/fnirs-flow/wiki/Vendor-Processed-Hb). |
 | Work with Cedalion | Use a separate Python 3.11 or 3.12 environment with Git. See the [developer guide](https://github.com/tianzilei/fnirs-flow/wiki/Developer-Guide). |
 
-If the interpreter or backend is missing, start with [[Troubleshooting]]. The [release dependency list](https://github.com/tianzilei/fnirs-flow/blob/v1.3.3/pyproject.toml) gives the version ranges for each option.
+If the interpreter or backend is missing, start with [[Troubleshooting]]. The [release dependency list](https://github.com/tianzilei/fnirs-flow/blob/v1.3.4/pyproject.toml) gives the version ranges for each option.

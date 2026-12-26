@@ -86,6 +86,8 @@ PY
 
 Check the records and any diagnostics. If the folder is wrong, stop and select or create a project with the correct data root. On a revision conflict, read the latest state and inspect the change before making a new request.
 
+Before preflight, keep the selected recording IDs and the matching events files together. For [[native recordings|Native-Recordings]], check whether the task uses a separate events table or embedded markers.
+
 ## Preflight the recordings
 
 This read works for both branches. The saved report supplies the revision used on the next page. Use a fresh output filename for a repeat check.

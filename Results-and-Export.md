@@ -18,6 +18,12 @@ Use the **formal run ID** from the completed batch. A preview ID identifies just
 
 Use the scrollable table and **Next page** or **Previous page** when available. Look at the file column as you move between rows. If **source preview limited** appears, use the saved result file for the full table. An empty tab can mean that the Flow produced no such output.
 
+### Match the saved group results
+
+In **Artifacts**, stay on the same formal run. Under `derivatives/group/`, compare `channel_group_summary.csv` with `channel_group_summary.json` for the tapping example. Check `group_summary.json` for ROI summaries and `analysis_table.csv` for model inputs when those steps ran. A channel-only run can omit both files.
+
+Match the source Atom, feature, chromophore and contrast. Verify participant IDs in the join audit, check exclusions and [[recalculate a participant mean|Reading-Results]] before interpreting the group estimate. Keep the precision in the files when comparing values. For results from a previous build, follow the [[rerun criteria|Upgrade]].
+
 ## Select exactly what to export
 
 Choose **Export this run** from Results, or open **Export → What to export** and select the intended entry in **Export scope**.

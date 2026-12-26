@@ -77,7 +77,7 @@ that I have not supplied, ask for it and keep the settings.
 
 Select **Suggest parameters**. Compare each proposed value and unit with its current value. The server checks types, ranges and frequency limits. Read the explanation and any questions. If the proposal does not fit your protocol, leave the current values in place.
 
-To accept changes, enter the **Reviewer** and select **Apply parameter changes**. This updates the editor. Select **Save** to persist the changes. For a previously approved AI draft, open **AI Assist → Review saved parameters** and repeat validation, review and application before compiling. This review uses the saved settings without another provider call.
+To accept changes, enter the **Reviewer** and select **Apply parameter changes**. This updates the editor. Select **Save** to persist the changes. For a previously approved AI draft, open **AI Assist → Review saved parameters** and repeat validation, review and application before compiling. This review uses the saved settings without another provider call. Reopen the saved Flow and [[check the compiled plan|Checks-and-Runs]] before running.
 
 ## Resolve common problems
 
@@ -88,4 +88,4 @@ To accept changes, enter the **Reviewer** and select **Apply parameter changes**
 | `AI_PROVIDER_REQUEST_FAILED` | Check the saved model and endpoint. Open **AI Draft Review** and inspect the pending draft before trying again. A failed replacement can leave the previous candidate available. |
 | `AI_DRAFT_STALE` | Reload the current draft and saved Flow. Review the new differences before applying or discarding anything. |
 
-The [AI Assist contract](https://github.com/tianzilei/fnirs-flow/blob/v1.3.3/docs/specs/fnirs_flow_public_api.md#ai-assist) describes request fields, review records and provider limits. The [WebUI integration test](https://github.com/tianzilei/fnirs-flow/blob/v1.3.3/webui/e2e/ai-assistance-real.spec.ts) uses a local test provider and synthetic participant data.
+The [AI Assist contract](https://github.com/tianzilei/fnirs-flow/blob/v1.3.4/docs/specs/fnirs_flow_public_api.md#ai-assist) describes request fields, review records and provider limits. The [WebUI integration test](https://github.com/tianzilei/fnirs-flow/blob/v1.3.4/webui/e2e/ai-assistance-real.spec.ts) uses a local test provider and synthetic participant data.

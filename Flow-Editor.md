@@ -43,10 +43,16 @@ Click the filtering node and expand **Parameters → Basic parameters**. Read th
 
 Review advanced parameters when available. Use **Confirm settings** on a newly configured node when offered. For help checking a parameter against the sampling rate, use [[AI parameter suggestions|AI-Settings-and-Suggestions]]. Review changes and **Save** before leaving.
 
+### Import parameters as a batch
+
+Check the field types before applying a CSV or JSON batch. A malformed row, repeated column or parameter, duplicate decoded JSON key, invalid Boolean, blank number, unsafe integer, overflow or underflow invalidates the batch. The previous settings should remain intact. Fix the source file and retry the complete import. For text fields keep identifiers like `0007` and literal text like `false` as strings. In JSON, quote them.
+
 ## Set conditions and contrasts
 
 For a graph with a **Study Design** node, select it and expand **Parameters**. Compare the recording counts beside each condition. If the list is empty, discover the recordings in Data and choose **Retry event labels** when offered.
 
 Select the conditions to model. Changing the selection excludes unselected event labels. Choose **Add contrast**, enter a distinct name and set a weight for each condition. For left minus control use +1 for `Tapping/Left`, −1 for `Control` and 0 for other modeled conditions. A zero weight keeps the condition in the model but leaves it out of this comparison. After changing any label or selection, reopen the contrasts and recheck every name, sign and weight.
 
-Click **Save** and continue to [[Checks, Compile and Runs|Checks-and-Runs]]. If this graph came from an AI draft, review changed parameters via **AI Assist → Review saved parameters** before compiling.
+Weights follow condition names. For a legacy single-condition contrast on `right`, inserting a distractor gives `[0, 0, 1]` in the order `[left, distractor, right]`. Keeping just `left` gives `[0]`. Restore the target or define a new comparison before continuing.
+
+Click **Save** and continue to [[Checks, Compile and Runs|Checks-and-Runs]]. If this graph came from an AI draft, review changed parameters via **AI Assist → Review saved parameters** before compiling. Reopen the saved Flow and compare the condition order, contrast name and weights with the compiled plan.

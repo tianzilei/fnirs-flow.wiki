@@ -27,6 +27,8 @@ In **Compile Summary**, check the Flow ID and revision. Expand **Execution layer
 
 Choose **Create snapshot** when you need an immutable reference for tracking. Record the snapshot ID alongside the Flow revision. Recompile if you edit the graph before running.
 
+After a condition edit, compare the saved names and weights with the compiled contrast. For a QC mask, trace the connection to the GLM input. A parallel QC report alone leaves the model unchanged. See [[paired exclusions|Native-Recordings]].
+
 ## Preview the run plan or execute
 
 For an expert project, finish [[data discovery|Projects-and-Data]] and open **Runs**.

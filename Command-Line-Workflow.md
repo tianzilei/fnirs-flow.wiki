@@ -1,4 +1,4 @@
-Run the [finger-tapping example](https://doi.org/10.5281/zenodo.5529797) from files on disk. You need the v1.3.3 source and a Python environment. The WebUI server can stay off.
+Run the [finger-tapping example](https://doi.org/10.5281/zenodo.5529797) from files on disk. Use the [[verified v1.3.4 checkout|Upgrade]] and its active Python environment. Run the commands from the directory containing `cli.py` and `configs/`. The WebUI server can stay off.
 
 **Check the question first.** This Flow fits a general linear model (GLM) for each recording. It estimates the **mean of left and right tapping minus control**. For left tapping alone, use [[Guide|Guided-Task-Analysis]] or the [[guided task CLI|Harness-Data]]. Changing only the data path leaves the model unchanged.
 
@@ -62,4 +62,4 @@ python cli.py verify-package outputs/tapping/tapping_package.fnirsflow.zip
 
 Look for `Package Verification: PASS`. The ZIP holds the available analysis files. Keep the recordings separately. Follow [[Reviewing a package|Reviewing-a-Package]] to import it into a fresh directory and compare a rerun with the original.
 
-The [example Flow](https://github.com/tianzilei/fnirs-flow/blob/v1.3.3/configs/demo_task_glm_real.json) records the parameters and wiring. See the [CLI contract](https://github.com/tianzilei/fnirs-flow/blob/v1.3.3/docs/specs/fnirs_flow_public_api.md) for other commands.
+The [example Flow](https://github.com/tianzilei/fnirs-flow/blob/v1.3.4/configs/demo_task_glm_real.json) records the parameters and wiring. See the [CLI contract](https://github.com/tianzilei/fnirs-flow/blob/v1.3.4/docs/specs/fnirs_flow_public_api.md) for other commands.

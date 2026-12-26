@@ -6,6 +6,8 @@ Open **Data → Raw Recordings** after finding the SNIRF files. In this exercise
 | Which events entered the model? | **Guide → Recording timeline** | Processed oxygenated and deoxygenated haemoglobin (HbO and HbR) for a representative pair |
 | Which channels were flagged? | **Results → QC Results** | The saved quality-control (QC) decisions for a completed run |
 
+For [[native recordings|Native-Recordings]], compare acquisition annotations with the event source in the task manifest. A separate task events table can contain reviewed timing edits that the raw display does not show.
+
 ## Pick two channels
 
 1. Use **Find recordings** in [[Guide|Guided-Task-Analysis]] or [[Data → Dataset|Projects-and-Data]]. For this exercise use the [finger-tapping example](https://doi.org/10.5281/zenodo.5529797).

@@ -45,6 +45,8 @@ python -m json.tool "$RECEIPTS/plan.json"
 
 Read `conditions` and `contrasts` together. For the order `Control, Tapping/Right, Tapping/Left` the expected weights are `[-1, 0, 1]`. Check `records`, `short_channel`, `short_distance_mm`, `effective_parameters`, `preview_record_id` and the full `formal_record_ids` list. Compare the plan ID and digest with the prepared plan.
 
+These weights apply to the guided example. The bundled [[file CLI Flow|Command-Line-Workflow]] averages both hands. See [[Reading results|Reading-Results]] to compare them by condition name.
+
 ## Confirm the matching plan
 
 When `next_request.action` is `confirm_task`, copy its `body` and add only `approved_by`. A person or an authorized assistant can record this signature. It records a name and server time without authenticating the signer. The export decision comes later.
@@ -67,7 +69,7 @@ python cli.py task confirm_task --project-id "$PROJECT_ID" \
 python -m json.tool "$RECEIPTS/confirmation.json"
 ```
 
-If the plan is already confirmed, use `read_confirmation` and check that it is current. For a separate reviewed approval file use the [approval format](https://github.com/tianzilei/fnirs-flow/blob/v1.3.3/docs/specs/fnirs_flow_harness.md#bind-operator-approval) with `--approval`. Its fields differ from the direct request body.
+If the plan is already confirmed, use `read_confirmation` and check that it is current. For a separate reviewed approval file use the [approval format](https://github.com/tianzilei/fnirs-flow/blob/v1.3.4/docs/specs/fnirs_flow_harness.md#bind-operator-approval) with `--approval`. Its fields differ from the direct request body.
 
 ## Preview one recording
 

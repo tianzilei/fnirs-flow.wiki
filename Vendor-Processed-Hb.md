@@ -6,7 +6,7 @@ The workflow starts at the supplied haemoglobin time series. It cannot recover t
 
 Use the same input checks for both routes. For a visual inspection, open a separate expert project in the WebUI. For the file workflow, follow CLI steps 1–3 below.
 
-The v1.3.3 CLI expects all four files below in the directory passed as `--manifest-root`. Point `--data-root` to the directory containing the corresponding signals and any external masks.
+The v1.3.4 CLI expects all four files below in the directory passed as `--manifest-root`. Point `--data-root` to the directory containing the corresponding signals and any external masks.
 
 | File | What to check |
 | --- | --- |
@@ -15,7 +15,20 @@ The v1.3.3 CLI expects all four files below in the directory passed as `--manife
 | `fnirs_events.tsv` | Onsets, durations, event eligibility and condition labels match each recording. |
 | `contrast_matrix.csv` | Each contrast names the intended model and regressors. The column order alone cannot define the comparison. |
 
-See the [synthetic example](https://github.com/tianzilei/fnirs-flow/blob/v1.3.3/tests/integration/test_processed_hb_golden_path.py) for table headers and a matching signal layout. Its thresholds serve the software test only.
+See the [synthetic example](https://github.com/tianzilei/fnirs-flow/blob/v1.3.4/tests/integration/test_processed_hb_golden_path.py) for table headers and a matching signal layout. Its thresholds serve the software test only.
+
+## Compare headers with the samples
+
+Both readers check original numeric tokens and declarations. A point count of `3e0` is exactly three. `3.0000000000000001` is fractional and must be rejected. Resolve conflicting declarations, including aliases, at the source. A nonzero measurement too small to represent must never silently become zero.
+
+For sample times 10, 11 and 12 s, the absolute end is 12 s and elapsed duration is 2 s. If a valid declaration disagrees with observed data beyond tolerance, retain the observed samples and investigate the [reader flags](https://github.com/tianzilei/fnirs-flow/blob/v1.3.4/docs/specs/vendor_processed_hb_analysis.md#reader-validation).
+
+| Reader | Point count | Time |
+| --- | --- | --- |
+| `parse_vendor_processed_hb` | `HEADER_POINT_COUNT_MISMATCH` | `HEADER_END_TIME_MISMATCH` |
+| `read_vendor_processed_hb` | `declared_points_mismatch` | `declared_start_mismatch` or `declared_end_mismatch` |
+
+Before comparing HbT with HbO + HbR, match the sample times, channel identities and array shapes exactly. Broadcasting can hide misalignment. If an earlier import lost precision, [[reimport from the originals|Upgrade]] before fitting again.
 
 ## WebUI inspection
 
@@ -28,7 +41,7 @@ For separate manifest and signal roots use the explicit paths below.
 
 ## CLI 1. Check eligibility before fitting
 
-Run these commands from the source directory after [[Installation]]. Replace both paths in Bash or Zsh. Install all three extras below. When v1.3.3 writes the run record, it imports both Statsmodels and MNE to record their versions.
+Run these commands from the source directory after [[Installation]]. Replace both paths in Bash or Zsh. Install all three extras below. When v1.3.4 writes the run record, it imports both Statsmodels and MNE to record their versions.
 
 ```bash
 python -m pip install -e ".[processed-hb,scientific,mne]"
@@ -49,7 +62,7 @@ Open `outputs/hb/compiled/processed_hb_preset.json`. Discovery creates it once a
 1. Match `expected_channel_count` and `allowed_probe_roles` to the recording.
 2. Set `channel_annotation_path`. Compare vendor channel numbers with the signal and mask.
 3. Review time regularization, the study design, models and contrasts. Specify the solver, covariance and quality-control thresholds.
-4. Compare any remaining `null` values with the [preset](https://github.com/tianzilei/fnirs-flow/blob/v1.3.3/configs/presets/vendor_processed_hb_v1.json).
+4. Compare any remaining `null` values with the [preset](https://github.com/tianzilei/fnirs-flow/blob/v1.3.4/configs/presets/vendor_processed_hb_v1.json).
 
 Keep `scientific_parameters_frozen` set to `false` until the scientific choices are complete and reviewed. Setting it to `true` records that decision. The bundled experimental preset alone cannot support confirmatory inference.
 
@@ -69,4 +82,4 @@ python cli.py run outputs/hb --outdir outputs/hb --data-root "$SIGNAL_ROOT"
 
 Under `outputs/hb/derivatives/processed_hb_first_level/`, reconcile `run_manifest.csv` with `exclusion_manifest.csv`. Check `design_matrix_manifest.csv` and `residual_qc.csv` before reading `first_level_contrasts.csv`. Use `analysis_manifest.json` and `methods.txt` to trace the analysis.
 
-The example declares 18 operations. Eight form the connected first-level workflow. The ten optional declarations alone do not establish that feature extraction or regression ran. See the [processed-Hb specification](https://github.com/tianzilei/fnirs-flow/blob/v1.3.3/docs/specs/vendor_processed_hb_analysis.md) for model definitions, window checks and output semantics.
+The example declares 18 operations. Eight form the connected first-level workflow. The ten optional declarations alone do not establish that feature extraction or regression ran. See the [processed-Hb specification](https://github.com/tianzilei/fnirs-flow/blob/v1.3.4/docs/specs/vendor_processed_hb_analysis.md) for model definitions, window checks and output semantics.

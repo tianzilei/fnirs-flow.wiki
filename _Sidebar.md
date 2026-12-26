@@ -3,6 +3,7 @@
 **Start here**
 
 - [[Choose a route|Home]]
+- [[Upgrading to v1.3.4|Upgrade]]
 
 **1 · Manual WebUI**
 
@@ -33,7 +34,8 @@
 
 **Reference**
 
-- [[Reading results|Reading-Results]]
+- [[Native recordings and Hb timing|Native-Recordings]]
+- [[Reading results and group statistics|Reading-Results]]
 - [[Reviewing a package|Reviewing-a-Package]]
 - [[Vendor-processed Hb|Vendor-Processed-Hb]]
 - [[Flows and MethodAtoms|Flows-and-MethodAtoms]]
@@ -44,3 +46,4 @@
 - [[Project development guidelines|Project-Development-Guidelines]]
 - [[WebUI design and acceptance|WebUI-Design-and-Acceptance]]
 - [[Developer guide|Developer-Guide]]
+- [[Numerical reproducibility|Numerical-Reproducibility]]

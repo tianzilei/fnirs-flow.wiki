@@ -6,13 +6,13 @@ The **harness** is the local tool that lets an assistant such as Codex run `pyth
 
 ## Give the assistant a first task
 
-Use the [v1.3.3 harness instructions](https://github.com/tianzilei/fnirs-flow/blob/v1.3.3/docs/specs/fnirs_flow_harness.md) from the release. Replace `DATA_FOLDER` with the extracted [finger-tapping dataset](https://doi.org/10.5281/zenodo.5529797) directory or your own approved directory. Supply private paths through the local tool environment where appropriate.
+Use the [v1.3.4 harness instructions](https://github.com/tianzilei/fnirs-flow/blob/v1.3.4/docs/specs/fnirs_flow_harness.md) from the release. Replace `DATA_FOLDER` with the extracted [finger-tapping dataset](https://doi.org/10.5281/zenodo.5529797) directory or your own approved directory. Supply private paths through the local tool environment where appropriate.
 
 ```prompt
-Use the fnirs-flow v1.3.3 source and its docs/specs/fnirs_flow_harness.md.
+Use the fnirs-flow v1.3.4 source and its docs/specs/fnirs_flow_harness.md.
 Create a dedicated Python environment, install the API and MNE extras,
 check the backend and start the local service for DATA_FOLDER.
-Read the action catalog. Report the interpreter, backend status,
+Read the action catalog. Report the full Git commit, interpreter, backend status,
 service origin and whether Guided Task is enabled. Save the catalog in a
 private receipts folder and keep its path for the next step. Stop before creating
 a project or changing an existing one. Keep credentials out of your report.
@@ -20,11 +20,12 @@ a project or changing an existing one. Keep credentials out of your report.
 
 ## Install packages in the host environment
 
-The following commands use Bash or Zsh. Run them from the parent of a new checkout. If you already have the release, start inside its directory at the environment step. On Windows use the [[PowerShell environment commands|Installation]] or ask the host to translate the shell examples.
+The following commands use Bash or Zsh. Run them from the parent of a new checkout. For an existing checkout, start at `git rev-parse HEAD`. Check for `dda2462f7949cfad515c20275dadf738cacf1032` before installing. If it differs, [[identify the build|Upgrade]] and use a fresh checkout. On Windows use the [[PowerShell environment commands|Installation]] or ask the host to translate the shell examples.
 
 ```bash
-git clone --branch v1.3.3 --depth 1 https://github.com/tianzilei/fnirs-flow.git
+git clone --branch v1.3.4 --depth 1 https://github.com/tianzilei/fnirs-flow.git
 cd fnirs-flow
+git rev-parse HEAD
 python3.12 -m venv .venv
 source .venv/bin/activate
 python -m pip install -e ".[api,mne]"
